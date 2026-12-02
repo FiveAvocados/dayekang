@@ -1,0 +1,160 @@
+/* Short 142: whole deck in Inter Display (HN/Futura/Charter families now map to Inter Display) */
+@font-face{font-family:"HN";src:url(fonts/interdisplay-light.woff2) format("woff2");font-weight:300;font-style:normal}
+@font-face{font-family:"HN";src:url(fonts/interdisplay-regular.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"HN";src:url(fonts/interdisplay-medium.woff2) format("woff2");font-weight:500;font-style:normal}
+@font-face{font-family:"HN";src:url(fonts/interdisplay-semibold.woff2) format("woff2");font-weight:600;font-style:normal}
+@font-face{font-family:"HN";src:url(fonts/interdisplay-bold.woff2) format("woff2");font-weight:700;font-style:normal}
+@font-face{font-family:"HN";src:url(fonts/interdisplay-lightitalic.woff2) format("woff2");font-weight:300;font-style:italic}
+@font-face{font-family:"HN";src:url(fonts/interdisplay-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"HN";src:url(fonts/interdisplay-mediumitalic.woff2) format("woff2");font-weight:500;font-style:italic}
+@font-face{font-family:"HN";src:url(fonts/interdisplay-bolditalic.woff2) format("woff2");font-weight:700;font-style:italic}
+@font-face{font-family:"Futura";src:url(fonts/interdisplay-bold.woff2) format("woff2");font-weight:700;font-style:normal}
+@font-face{font-family:"Charter";src:url(fonts/interdisplay-regular.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"Charter";src:url(fonts/interdisplay-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"Charter";src:url(fonts/interdisplay-bolditalic.woff2) format("woff2");font-weight:700;font-style:italic}
+
+:root{--ink:#111;--mute:#6e6e6e;--soft:#9a9a9a;--line:#d6d6d6;--wash:#f2f2f0;--L:120px;--R:120px}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;color:var(--ink);font-family:"HN",sans-serif;-webkit-font-smoothing:antialiased}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:#fff}
+.slide:last-child{page-break-after:auto}
+
+/* running elements */
+.kicker{position:absolute;top:44px;left:var(--L);font:700 19px/1 "HN";letter-spacing:.09em;text-transform:uppercase;color:var(--ink);display:flex;gap:18px}
+.kicker span{color:var(--soft)}
+.foot{position:absolute;left:var(--L);right:var(--R);bottom:30px;display:flex;justify-content:space-between;align-items:baseline;font:400 26px/1 "HN";color:var(--mute)}
+.foot .nm{font:700 18px/1 "Futura";color:var(--ink);letter-spacing:.01em}
+.dark .foot,.dark .foot .nm,.dark .kicker{color:#fff}
+.dark .kicker span{color:#8a8a8a}
+
+/* type */
+h1{font:700 60px/1.12 "HN";letter-spacing:-.012em;max-width:1480px}
+h1.sm{font-size:52px}
+.lead{font:400 34px/1.42 "HN";color:var(--ink)}
+.body{font:400 30px/1.45 "HN"}
+.mute{color:var(--mute)}
+.q{font:italic 400 60px/1.24 "Charter";letter-spacing:-.005em}
+.quote{font:italic 400 46px/1.32 "Charter"}
+.label{font:700 19px/1.2 "HN";letter-spacing:.09em;text-transform:uppercase}
+.cap{font:400 21px/1.4 "HN";color:var(--mute)}
+.cite{font:400 20px/1.4 "HN";color:var(--mute)}
+.cite b{color:var(--ink);font-weight:700}
+.big{font:700 120px/1 "HN";letter-spacing:-.03em}
+b,strong{font-weight:700}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+
+/* layout helpers */
+.abs{position:absolute}
+.hd{position:absolute;left:var(--L);top:118px;right:var(--R)}
+.img{display:block;width:100%;height:100%;object-fit:cover}
+.contain{object-fit:contain}
+.frame{border:1px solid var(--line)}
+.rule{height:2px;background:var(--ink)}
+.hair{height:1px;background:var(--line)}
+.num{font:400 22px/1 "HN";color:var(--mute);letter-spacing:.02em}
+
+/* video link pill */
+.vid{display:inline-flex;align-items:center;gap:14px;font:700 21px/1 "HN";color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);border-radius:40px;padding:12px 22px 12px 16px;margin:0 12px 12px 0}
+.vid svg{width:22px;height:22px;flex:none}
+.vid span{font-weight:400;color:var(--mute)}
+
+/* section divider */
+.div .n{position:absolute;left:var(--L);top:120px;font:400 260px/1 "HN";letter-spacing:-.04em}
+.div .t{position:absolute;left:var(--L);top:430px;font:700 64px/1.1 "HN";letter-spacing:-.01em}
+.div .s{position:absolute;left:var(--L);top:515px;font:400 32px/1.3 "HN";color:var(--mute)}
+.div .qq{position:absolute;left:var(--L);right:var(--R);bottom:150px;padding-top:36px;border-top:2px solid var(--ink)}
+.div .qq .label{margin-bottom:22px;color:var(--mute)}
+
+/* lists */
+ul.pts{list-style:none}
+ul.pts li{position:relative;padding-left:34px;margin-bottom:22px;font:400 30px/1.42 "HN"}
+ul.pts li:before{content:"";position:absolute;left:0;top:19px;width:14px;height:2px;background:var(--ink)}
+h1,.q,.quote{text-wrap:balance}
+.lead,.body,.cap,.cite,ul.pts li{text-wrap:pretty}
+.br .foot span:last-child{visibility:hidden}
+.bl .foot .nm{visibility:hidden}
+.bl .kicker{left:1040px}
+
+/* ---- section colors (v4) ---- */
+.s1{--c:#F6E7DA;--cm:#EBCBB2;--cd:#C9694E}
+.s2{--c:#E5EBFB;--cm:#C6D2F6;--cd:#6A62D4}
+.s3{--c:#EBF3D2;--cm:#CFE39C;--cd:#5C8A28}
+.slide.s1:not(.div):not(.dark)::before,.slide.s2:not(.div):not(.dark)::before,.slide.s3:not(.div):not(.dark)::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--cm);z-index:5}
+.mk{display:inline-block;width:16px;height:16px;background:var(--cd);flex:none}
+.s1 .mk{border-radius:50%}
+.s2 .mk{width:9px;height:22px;border-radius:2px;background:#9EB3EE}
+.s3 .mk{border-radius:4px;transform:rotate(45deg) scale(.85)}
+.mk.big{width:34px;height:34px}
+.s2 .mk.big{width:16px;height:52px}
+.kicker{align-items:center}
+.kicker .mk + span{color:var(--cd)}
+/* dividers */
+.div.s1,.div.s2,.div.s3{background:var(--c)}
+.div .dn{position:absolute;left:var(--L);top:96px;display:flex;align-items:center;gap:6px;font:700 300px/1 "Futura";color:var(--cd)}
+.div .dn .circ{width:250px;height:250px;border-radius:50%;overflow:hidden;display:block;box-shadow:0 0 0 10px var(--cm)}
+.div .t{font-family:"Futura";font-size:72px;top:440px}
+.div .s{top:530px;color:#4a4a4a}
+.div .qq{border-top-color:var(--cd)}
+.div .qq .label{color:var(--cd)}
+.div .foot span{color:#4a4a4a}
+/* title: playful i and hyphen */
+.hy{display:inline-block;width:.42em;height:.13em;background:#8FB54A;vertical-align:.24em;margin:0 .05em;border-radius:.03em}
+.ii{display:inline-block;position:relative;width:.24em;height:.72em;vertical-align:0;margin:0 .04em}
+.ii .dot{position:absolute;left:-.02em;top:-.06em;width:.27em;height:.27em;border-radius:50%;background:#D9644A}
+.ii .stem{position:absolute;left:.03em;bottom:0;width:.17em;height:.5em;background:#B9C4EC}
+/* v5 */
+.div .dn{font:400 260px/1 "HN";letter-spacing:-.04em;top:110px;gap:0}
+.kicker span:first-child{color:inherit}
+.s1 .kicker span:first-child,.s2 .kicker span:first-child,.s3 .kicker span:first-child{color:var(--cd)}
+/* v8: strong color on dividers only; content slides light tint */
+.slide.s1,.slide.s2,.slide.s3{background:var(--l)}
+.slide.s1::before,.slide.s2::before,.slide.s3::before{display:none !important}
+.slide.dark{background:#000 !important}
+.s1 .kicker span:first-child,.s2 .kicker span:first-child,.s3 .kicker span:first-child{color:var(--c)}
+/* dividers: strong color */
+.div.s1,.div.s2,.div.s3{background:var(--c);color:var(--fg)}
+.div .dn{color:var(--fg)}
+.div .t{color:var(--fg)}
+.div .s{color:color-mix(in srgb,var(--fg) 78%,transparent)}
+.div .qq{border-top-color:var(--fg)}
+.div .qq .label{color:var(--fg);opacity:.75}
+.div .q{color:var(--fg)}
+.div .foot span{color:var(--fg)}
+/* accent boxes use the strong section color */
+.s1{--c:#E0592F;--l:#FCEDE4;--fg:#1F1C1E;--cd:#E0592F}
+.s2{--c:#7FA0E0;--l:#EDF2FC;--fg:#1F1C1E;--cd:#4F76C9}
+.s3{--c:#F2CB3D;--l:#FDF8E6;--fg:#1F1C1E;--cd:#C79A12}
+
+/* overview on black */
+.slide.ovw{background:#1F1C1E;color:#F6EDE3}
+.slide.ovw .kicker,.slide.ovw .cap,.slide.ovw .foot{color:#bdb6ad}
+
+/* v11: editorial opening and monoline context sequence */
+.slide.portfolio{background:#1F1C1E;color:#F6EDE3}
+.slide.portfolio .kicker,.slide.portfolio .foot{color:#BDB6AD}
+.slide.intro-warm{background:#FCEDE4}
+.slide.intro-blue{background:#EDF2FC}
+.slide.context-band .foot{color:#BDB6AD}
+.slide.context-network{background:#F6EDE3}
+.slide.context-network .mute{color:#726B65}
+.slide.approach-dark{background:#1F1C1E;color:#F6EDE3}
+.slide.approach-dark .kicker,.slide.approach-dark .foot{color:#BDB6AD}
+.slide.wbg{background:#fff !important}
+/* v12: white content slides; only the slide after each divider is tinted */
+.slide.s1:not(.div),.slide.s2:not(.div),.slide.s3:not(.div){background:#fff}
+.slide.tint{background:var(--l) !important}
+.slide.dark{background:#000 !important}
+.div .s{display:none !important}
+/* v38: larger, darker labels */
+.label{font-size:24px;letter-spacing:.07em}
+.label.mute,.mute.label{color:#4a4a4a}
+/* v40: larger, darker captions and citations */
+.cap{font-size:26px;line-height:1.35;color:#4a4a4a}
+.cite{font-size:22px;color:#4a4a4a}
+/* v40: labels in sentence case */
+.label{text-transform:none;letter-spacing:0;font-size:25px}
+/* network node icons: stroke matches the 3px ring */
+.nic svg [stroke]{stroke-width:var(--sw)}
+
+.html-only{display:none}
