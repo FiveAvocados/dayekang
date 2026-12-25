@@ -43,7 +43,7 @@ def video_tag(path, cls=""):
 # publication PDFs + CV
 # CV = letter-size PDF generated from website/cv.html (source: Application CV/html_source/DayeKang_CV_v1_original.html)
 # via headless chromium --print-to-pdf. NOT in the wix manifest — do not let the asset downloader overwrite it.
-CV = "assets/pdf/DayeKang_CV.pdf?v=20261224-2100"
+CV = "assets/pdf/DayeKang_CV.pdf?v=20261224-2140"
 PDF_THEMEVIZ = PDF("ThemeViz_CSCW25.pdf", "https://www.dayekang.info/_files/ugd/f4a835_7c199c01ef344bb0a711c80095e8215c.pdf")
 PDF_HORMONE  = PDF("HormoneHealth_CHI25.pdf", "https://www.dayekang.info/_files/ugd/f4a835_e6d9a9e550be4aea9e197be522689d0f.pdf")
 PDF_CSCW24   = PDF("UXRCollab_CSCW24.pdf", "https://www.dayekang.info/_files/ugd/f4a835_f1c471fb4c014d40b3915c81a48651a1.pdf")
@@ -307,15 +307,15 @@ W("index.html", page("Daye Kang — Designer & HCI Researcher", "index.html", in
 # ================= PUBLICATIONS =================
 pubs = [
     dict(venue="CHI 2027 · To appear", award=None, thumb=None,
-         title="Role of AI and Data Visualization in Understanding Multifaceted Health Data",
+         title="Interacting with Multifaceted Health Data: A Case Study with PMOS Patients on Their Challenges and Envisioned Visualization and AI Support",
          authors="<b>Daye Kang</b>, Sulim Kim, Xinyu Ren, Malte Jung, and Xi Lu",
          abs="Health tracking tools collect many types of data, such as sleep, diet, and hormones, yet most show each type on its own although these aspects affect one another. Visualization and AI are two common supports for understanding health data, but neither has been well examined for multifaceted health data, meaning several data types considered together. We studied this through polyendocrine metabolic ovarian syndrome (PMOS), a chronic condition whose management depends on connecting many data types. In an eight-day diary study and interviews, 18 PMOS patients interpreted a study-provided dataset covering six data types, drew their own visualizations, and used ChatGPT to interpret the same data. Participants valued seeing the types together but struggled to connect them, manage the emotions the data carried, and cope with its volume. They envisioned visualization designs and AI roles for each challenge and set limits on AI. We discuss design directions and tensions.", links=[]),
     dict(venue="CHI 2027 · To appear", award=None, thumb=None,
-         title="Impact of AI-Assisted Journaling on Reflection and Well-Being",
+         title="Mindful Journaling: Investigating AI-mediated Support for Self-Expression and Reflection in Expressive Writing",
          authors="Wenhan Dong*, <b>Daye Kang</b>*, and Swati Mishra (*equal contribution)",
          abs="Expressive writing helps individuals process thoughts and emotions surrounding lived experiences, yet writing alone does not guarantee reflection. Without structure, writers often remain at surface-level description or reinforce rumination. Most digital journaling tools reduce expressive writing to neutral text entry rather than supporting cognitive reframing and reinterpretation—the mechanisms through which reflective benefits arise. We conducted an exploratory between-subject mixed-methods study examining whether these mechanisms, when delivered through an AI-mediated journaling tool, enhance expressive writing. We also incorporate human-oversight for safely delivering AI-generated content. Combining quantitative measures with qualitative analysis, we examined effects on personal experiences, emotional understanding, reflection, and engagement. We observe that AI-generated reflective prompts helped participants move beyond simply recounting events toward deeper interpretation, while emotionally resonant visuals made feelings more visible to participants along with supporting emotional understanding. We build upon these findings and suggest actionable design implications for AI-mediated journaling tools that support expression and reflection.", links=[]),
     dict(venue="CHI 2027 · To appear", award=None, thumb=None,
-         title="AI in Qualitative Research",
+         title="What AI Gives and Takes from Qualitative Researchers",
          authors="Jose A. Guridi, Mai Ichihara, Jessica McClearn, <b>Daye Kang</b>, and Laura Cortés-Rico",
          abs="Whether and how AI belongs in qualitative research remains contested. AI tools can expand research while displacing forms of engagement central to interpretation and meaning-making. We conducted a nine-month longitudinal study with five qualitative researchers, drawing on diary methods and collaborative autoethnographic practices. AI often reconfigured rather than reduced research work. Although some delegations alleviated procedural or linguistic barriers, other forms displaced researchers’ engagement in coding, searching, writing, and revising—activities through which they developed understanding of their material, worked out interpretations, and exercised judgment. Researchers were better able to evaluate AI contributions when prior engagement provided an independent reference point. We argue that the significance of delegation depends on what doing the work contributes to research, and that meaningful control requires preserving the conditions for judgment. We shift the central question from whether AI should be used to which forms of engagement must remain in the hands of the researcher.", links=[]),
     dict(venue="CSCW 2025", award="Best Paper Honorable Mention Award",
