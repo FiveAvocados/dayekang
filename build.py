@@ -306,6 +306,18 @@ W("index.html", page("Daye Kang — Designer & HCI Researcher", "index.html", in
 
 # ================= PUBLICATIONS =================
 pubs = [
+    dict(venue="CHI 2027 · To appear", award=None, thumb=None,
+         title="Role of AI and Data Visualization in Understanding Multifaceted Health Data",
+         authors="<b>Daye Kang</b>, Sulim Kim, Xinyu Ren, Malte Jung, and Xi Lu",
+         abs="", links=[]),
+    dict(venue="CHI 2027 · To appear", award=None, thumb=None,
+         title="Impact of AI-Assisted Journaling on Reflection and Well-Being",
+         authors="Wenhan Dong*, <b>Daye Kang</b>*, and Swati Mishra (*equal contribution)",
+         abs="", links=[]),
+    dict(venue="CHI 2027 · To appear", award=None, thumb=None,
+         title="AI in Qualitative Research",
+         authors="Jose A. Guridi, Mai Ichihara, Jessica McClearn, <b>Daye Kang</b>, and Laura Cortés-Rico",
+         abs="", links=[]),
     dict(venue="CSCW 2025", award="Best Paper Honorable Mention Award",
          thumb=A("pub_themeviz_teaser", "f4a835_5bf2731eb386491ca9c3a4e8683428b9~mv2.png", "fill", 1000, 726),
          title="ThemeViz: Understanding the Effect of Human-AI Collaboration in Theme Development with an LLM-enhanced Interactive Visual System",
@@ -362,14 +374,17 @@ def pub_html(p):
     EXT = ' target="_blank" rel="noopener"'
     award = f'<span class="award-pill">{p["award"]}</span>' if p["award"] else ""
     links = "".join(f'<a href="{u}"{EXT if u.startswith("http") or u.startswith("assets/") else ""}>{t}</a>' for t, u in p["links"])
-    return f"""    <article class="pub reveal">
-      <div class="thumb"><img src="{p['thumb']}" alt="{html.escape(p['title'])}" loading="lazy"></div>
+    thumb = f"""
+      <div class="thumb"><img src="{p['thumb']}" alt="{html.escape(p['title'])}" loading="lazy"></div>""" if p["thumb"] else ""
+    abs_ = f"""
+        <p class="abs">{p['abs']}</p>""" if p["abs"] else ""
+    links_ = f"""
+        <div class="links">{links}</div>""" if links else ""
+    return f"""    <article class="pub{'' if p['thumb'] else ' no-thumb'} reveal">{thumb}
       <div>
         <div class="venue"><span>{p['venue']}</span>{award}</div>
         <h3>{p['title']}</h3>
-        <div class="authors">{p['authors']}</div>
-        <p class="abs">{p['abs']}</p>
-        <div class="links">{links}</div>
+        <div class="authors">{p['authors']}</div>{abs_}{links_}
       </div>
     </article>"""
 
@@ -383,10 +398,8 @@ pubs_body = f"""
     <div class="page-head">
       <div class="kicker">Peer-reviewed research</div>
       <h1>Publications</h1>
-      <p class="lede">My research agenda is to design human-AI interaction that makes data easier to use, understand, and communicate. People have access to more data than ever, but more data does not lead to better understanding. Data sits fragmented across tools, separated from the personal and social contexts that gave it meaning. When those contexts are lost, people struggle to see patterns, to build a coherent account of what the data says, or to pass that account on to someone else.</p>
-      <p class="lede">I see this gap as a design problem. More capable AI models do not by themselves decide whether people can make sense of data. How information is organized, connected, represented, and made available for interaction matters as well.</p>
-      <p class="lede">I pursue this across three domains: reflective practice in qualitative data analysis, managing chronic conditions with health tracking tools, and data storytelling through comics.</p>
     </div>
+    <style>.pub.no-thumb > div {{ grid-column: 2; }} @media (max-width: 900px) {{ .pub.no-thumb > div {{ grid-column: auto; }} }}</style>
 {chr(10).join(pub_html(p) for p in pubs)}
   </div>
 </main>
